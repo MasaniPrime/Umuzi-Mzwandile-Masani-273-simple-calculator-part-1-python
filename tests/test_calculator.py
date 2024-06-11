@@ -1,6 +1,13 @@
 import pytest
 from simple_calculator import calculator
 
+def test_add_null_input():
+    assert calculator.add() == 0
+
+
+def test_multiply_null_input():
+    assert calculator.multiply() == 1
+
 
 @pytest.mark.parametrize(
     ("input_number1", "input_number2", "output_number"),
@@ -20,9 +27,9 @@ def test_multiply(input_number1, input_number2, output_number):
 
 @pytest.mark.parametrize(
     ("inputs"),
-    (("string", '3', 6), (1, '1', 1), (-1, -1, 1,"iyfuijy"), ([-2, -7, 14]), (6.3)),
+    (("string", "3", 6), (1, "1", 1), (-1, -1, 1, "iyfuijy"), ([-2, -7, 14]), (6.3)),
 )
-def test_add_incorrect_input(inputs):
+def test_add_invalid_input(inputs):
     with pytest.raises(ValueError, match="Please enter integers only"):
         calculator.add(inputs)
 
@@ -31,7 +38,6 @@ def test_add_incorrect_input(inputs):
     ("inputs"),
     (("string", "3", 6), (1, "1", 1), (-1, -1, 1, "iyfuijy"), ([-2, -7, 14]), (6.3)),
 )
-
-def test_multiply_incorrect_input(inputs):
+def test_multiply_invalid_input(inputs):
     with pytest.raises(ValueError, match="Please enter integers only"):
         calculator.multiply(inputs)
