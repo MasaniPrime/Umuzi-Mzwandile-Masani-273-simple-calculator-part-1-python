@@ -1,12 +1,14 @@
 import pytest
 from simple_calculator import calculator
 
+
 def test_add_null_input():
     assert calculator.add() == 0
 
 
 def test_multiply_null_input():
-    assert calculator.multiply() == 1
+    with pytest.raises(ValueError, match="Please enter at least one integer"):
+        calculator.multiply()
 
 
 @pytest.mark.parametrize(

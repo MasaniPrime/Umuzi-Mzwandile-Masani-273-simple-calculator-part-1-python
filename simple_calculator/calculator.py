@@ -8,19 +8,22 @@ def input_checker(*inputs):
 def add(*inputs):
 
     input_checker(*inputs)
-    total = 0
+    sum_result = 0
 
     for number in inputs:
-        total += number
+        sum_result += number
 
-    return total
+    return sum_result
 
 
 def multiply(*inputs):
     input_checker(*inputs)
-    total = 1
+    product_result = 1
+
+    if len(inputs) == 0:
+        raise ValueError("Please enter at least one integer")
 
     for number in inputs:
-        total *= number
+        product_result *= number
 
-    return total
+    return product_result
