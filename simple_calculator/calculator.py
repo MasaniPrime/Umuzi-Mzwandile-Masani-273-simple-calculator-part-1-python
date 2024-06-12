@@ -1,5 +1,8 @@
 def input_checker(*inputs):
 
+    if len(inputs) == 0:
+        raise ValueError("Please enter at least one integer")
+    
     for number in inputs:
         if not isinstance(number, int):
             raise ValueError("Please enter integers only")
@@ -19,9 +22,6 @@ def add(*inputs):
 def multiply(*inputs):
     input_checker(*inputs)
     product_result = 1
-
-    if len(inputs) == 0:
-        raise ValueError("Please enter at least one integer")
 
     for number in inputs:
         product_result *= number

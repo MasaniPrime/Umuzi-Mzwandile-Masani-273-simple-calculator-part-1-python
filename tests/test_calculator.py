@@ -3,7 +3,8 @@ from simple_calculator import calculator
 
 
 def test_add_null_input():
-    assert calculator.add() == 0
+    with pytest.raises(ValueError, match="Please enter at least one integer"):
+        calculator.add()
 
 
 def test_multiply_null_input():
