@@ -1,30 +1,29 @@
 def input_checker(*inputs):
 
-	for number in inputs:
-		if not isinstance(number,int):
-			raise ValueError("Please enter integers only")
-
+    if len(inputs) == 0:
+        raise ValueError("Please enter at least one integer")
+    
+    for number in inputs:
+        if not isinstance(number, int):
+            raise ValueError("Please enter integers only")
 
 
 def add(*inputs):
 
-	input_checker(*inputs)
+    input_checker(*inputs)
+    sum_result = 0
 
-	total = 0
+    for number in inputs:
+        sum_result += number
 
-	for number in inputs:
-		total += number
-
-	return total
+    return sum_result
 
 
 def multiply(*inputs):
+    input_checker(*inputs)
+    product_result = 1
 
-	input_checker(*inputs)
-	
-	total = 1
-	
-	for number in inputs:
-		total *= number
+    for number in inputs:
+        product_result *= number
 
-	return  total
+    return product_result
