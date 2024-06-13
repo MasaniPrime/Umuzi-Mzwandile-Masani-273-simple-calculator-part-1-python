@@ -5,7 +5,7 @@ def input_checker(*inputs):
     
     for number in inputs:
         if not isinstance(number, int):
-            raise TypeError("Please enter integers only")
+            raise ValueError("Please enter integers only")
 
 
 def add(*inputs):

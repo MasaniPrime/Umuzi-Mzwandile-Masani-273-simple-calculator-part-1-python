@@ -33,7 +33,7 @@ def test_multiply(input_number1, input_number2, output_number):
     (("string", "3", 6), (1, "1", 1), (-1, -1, 1, "iyfuijy"), ([-2, -7, 14]), (6.3)),
 )
 def test_add_invalid_input(inputs):
-    with pytest.raises(TypeError, match="Please enter integers only"):
+    with pytest.raises(ValueError, match="Please enter integers only"):
         calculator.add(inputs)
 
 
@@ -42,5 +42,5 @@ def test_add_invalid_input(inputs):
     (("string", "3", 6), (1, "1", 1), (-1, -1, 1, "iyfuijy"), ([-2, -7, 14]), (6.4)),
 )
 def test_multiply_invalid_input(inputs):
-    with pytest.raises(TypeError, match="Please enter integers only"):
+    with pytest.raises(ValueError, match="Please enter integers only"):
         calculator.multiply(inputs)
