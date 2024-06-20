@@ -15,7 +15,7 @@ def test_multiply_null_input():
 @pytest.mark.parametrize(
     ("input_numbers", "expected"),
     (
-        ((2, 3), 5),
+        ((2,), 2),
         ((0, 3, 6, -8, 1, 1), 3),
         ((-1, -1), -2),
         ((-2, -7), -9),
@@ -33,7 +33,7 @@ def test_add(input_numbers, expected):
         ((1, 1, 1, 1, 1), 1),
         ((-1, -1), 1),
         ((0, 0, 0 - 2, 0, -7), 0),
-        ((6, -3), -18),
+        ((6,), 6),
     ),
 )
 def test_multiply(input_number1, expected):
