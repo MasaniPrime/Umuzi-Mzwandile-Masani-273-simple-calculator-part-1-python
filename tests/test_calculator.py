@@ -42,7 +42,14 @@ def test_multiply(input_number1, expected):
 
 @pytest.mark.parametrize(
     ("inputs"),
-    (("string", "3", 6), (1, "1", 1), (-1, -1, 1, "iyfuijy"), ([-2, -7, 14]), (6.3), "thgdfjh"),
+    (
+        ("string", "3", 6),
+        (1, "1", 1),
+        (-1, -1, 1, "iyfuijy"),
+        ([-2, -7, 14]),
+        (6.3),
+        "thgdfjh",
+    ),
 )
 def test_add_invalid_input(inputs):
     with pytest.raises(ValueError, match="Please enter integers only"):
@@ -51,7 +58,14 @@ def test_add_invalid_input(inputs):
 
 @pytest.mark.parametrize(
     ("inputs"),
-    (("string", "3", 6), (1, "1", 1), (-1, -1, 1, "iyfuijy"), ([-2, -7, 14]), (6.4,99), "vgbjhknj"),
+    (
+        ("string", "3", 6),
+        (1, "1", 1),
+        (-1, -1, 1, "iyfuijy"),
+        ([-2, -7, 14]),
+        (6.4, 99),
+        "vgbjhknj",
+    ),
 )
 def test_multiply_invalid_input(inputs):
     with pytest.raises(ValueError, match="Please enter integers only"):
