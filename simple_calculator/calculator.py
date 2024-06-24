@@ -2,7 +2,7 @@ def input_checker(*inputs):
 
     if len(inputs) == 0:
         raise ValueError("Please enter at least one integer")
-    
+
     for number in inputs:
         if not isinstance(number, int):
             raise ValueError("Please enter integers only")
