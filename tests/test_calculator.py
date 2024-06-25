@@ -2,71 +2,57 @@ import pytest
 from simple_calculator import calculator
 
 
-def test_add_null_input():
+@pytest.mark.parametrize("function", [calculator.add, calculator.multiply])
+def test_null_input(function):
     with pytest.raises(ValueError, match="Please enter at least one integer"):
-        calculator.add()
-
-
-def test_multiply_null_input():
-    with pytest.raises(ValueError, match="Please enter at least one integer"):
-        calculator.multiply()
+        function()
 
 
 @pytest.mark.parametrize(
     ("input_numbers", "expected"),
-    (
+    [
         ((2,), 2),
         ((0, 3, 6, -8, 1, 1), 3),
         ((-1, -1), -2),
         ((-2, -7), -9),
         ((6, -3), 3),
-    ),
+    ],
 )
 def test_add(input_numbers, expected):
     assert calculator.add(*input_numbers) == expected
 
 
 @pytest.mark.parametrize(
-    ("input_number1", "expected"),
-    (
+    ("input_numbers", "expected"),
+    [
         ((2, -3, -5), 30),
         ((1, 1, 1, 1, 1), 1),
         ((-1, -1), 1),
         ((0, 0, 0 - 2, 0, -7), 0),
         ((6,), 6),
-    ),
+    ],
 )
-def test_multiply(input_number1, expected):
-    assert calculator.multiply(*input_number1) == expected
+def test_multiply(input_numbers, expected):
+    assert calculator.multiply(*input_numbers) == expected
 
 
 @pytest.mark.parametrize(
-    ("inputs"),
-    (
-        ("string", "3", 6),
-        (1, "1", 1),
-        (-1, -1, 1, "iyfuijy"),
-        ([-2, -7, 14]),
-        (6.3),
-        "thgdfjh",
-    ),
+    ("function", "inputs"),
+    [
+        (calculator.add, ("string", "3", 6)),
+        (calculator.add, (1, "1", 1)),
+        (calculator.add, (-1, -1, 1, "iyfuijy")),
+        (calculator.add, ([-2, -7, 14],)),
+        (calculator.add, (6.3,)),
+        (calculator.add, "thgdfjh"),
+        (calculator.multiply, ("string", "3", 6)),
+        (calculator.multiply, (1, "1", 1)),
+        (calculator.multiply, (-1, -1, 1, "iyfuijy")),
+        (calculator.multiply, ([-2, -7, 14])),
+        (calculator.multiply, (6.4, 99)),
+        (calculator.multiply, "vgbjhknj"),
+    ],
 )
-def test_add_invalid_input(inputs):
+def test_invalid_inputs(function, inputs):
     with pytest.raises(ValueError, match="Please enter integers only"):
-        calculator.add(inputs)
-
-
-@pytest.mark.parametrize(
-    ("inputs"),
-    (
-        ("string", "3", 6),
-        (1, "1", 1),
-        (-1, -1, 1, "iyfuijy"),
-        ([-2, -7, 14]),
-        (6.4, 99),
-        "vgbjhknj",
-    ),
-)
-def test_multiply_invalid_input(inputs):
-    with pytest.raises(ValueError, match="Please enter integers only"):
-        calculator.multiply(inputs)
+        function(*inputs)
