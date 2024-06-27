@@ -39,18 +39,16 @@ def test_multiply(input_numbers, expected):
 @pytest.mark.parametrize(
     ("function", "inputs"),
     [
-        (calculator.add, ("string", "3", 6)),
-        (calculator.add, (1, "1", 1)),
-        (calculator.add, (-1, -1, 1, "iyfuijy")),
-        (calculator.add, ([-2, -7, 14],)),
-        (calculator.add, (6.3,)),
-        (calculator.add, "thgdfjh"),
-        (calculator.multiply, ("string", "3", 6)),
-        (calculator.multiply, (1, "1", 1)),
-        (calculator.multiply, (-1, -1, 1, "iyfuijy")),
-        (calculator.multiply, ([-2, -7, 14])),
-        (calculator.multiply, (6.4, 99)),
-        (calculator.multiply, "vgbjhknj"),
+        (calculator.add, ("string", "3", "6.7")),
+        (calculator.add, (1.3, 0.0019, 3664.00)),
+        (calculator.add, ({-1: "1", 1: "iyfuijy"}, {"w": 3})),
+        (calculator.add, ([-2, -7, 14], [], ["uu", "7"])),
+        (calculator.add, ({"thgdfjh", ""}, {3, 5, 2, 5}, {2, 4})),
+        (calculator.multiply, ("string", "3", "6")),
+        (calculator.multiply, (1.3, 0.0019, 3664.00)),
+        (calculator.multiply, ({-1: "1", 1: "iyfuijy"}, {"w": 3})),
+        (calculator.multiply, ([-2, -7, 14], [], ["uu", "7"])),
+        (calculator.multiply, ({"thgdfjh"}, {3, 5, 2, 5}, {2, 4})),
     ],
 )
 def test_invalid_inputs(function, inputs):
